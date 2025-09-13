@@ -5,111 +5,248 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Evaluación de Solicitud Financiera</title>
   <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --success-color: #2ecc71;
+      --danger-color: #e74c3c;
+      --warning-color: #f39c12;
+      --light-gray: #f5f5f5;
+      --dark-gray: #333;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
     body {
-      font-family: Arial, sans-serif;
-      margin: 2rem;
       background-color: #f4f4f4;
-    }
-    h1 {
       color: #333;
+      line-height: 1.6;
+      padding: 2rem;
     }
-    form {
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    h1 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+      font-size: 2.2rem;
+    }
+    
+    .description {
+      color: #666;
+      font-size: 1.1rem;
+    }
+    
+    .card {
       background: white;
-      padding: 1rem;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      max-width: 500px;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
     label {
       display: block;
-      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
     }
+    
     input, select {
       width: 100%;
-      padding: 0.5rem;
-      margin-top: 0.3rem;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
     }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+    
     button {
-      margin-top: 1rem;
-      padding: 0.7rem;
-      background-color: #007acc;
+      background-color: var(--secondary-color);
       color: white;
       border: none;
-      border-radius: 4px;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 5px;
       cursor: pointer;
+      display: block;
+      margin: 2rem auto 0;
+      width: 100%;
+      max-width: 300px;
+      transition: background-color 0.3s;
     }
+    
+    button:hover {
+      background-color: #2980b9;
+    }
+    
     #resultado {
-      margin-top: 1rem;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 1.2rem;
       font-weight: bold;
+      display: none;
+    }
+    
+    .aprobado {
+      background-color: rgba(46, 204, 113, 0.2);
+      color: var(--success-color);
+      border: 1px solid var(--success-color);
+    }
+    
+    .no-aprobado {
+      background-color: rgba(231, 76, 60, 0.2);
+      color: var(--danger-color);
+      border: 1px solid var(--danger-color);
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-row .form-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .card {
+        padding: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <h1>Evaluación de Solicitud Financiera</h1>
-  <p>Completa el formulario para saber si tu solicitud sería aprobada según las reglas de evaluación.</p>
+  <div class="container">
+    <header>
+      <h1>Evaluación de Solicitud Financiera</h1>
+      <p class="description">Completa el formulario para saber si tu solicitud sería aprobada según las reglas de evaluación.</p>
+    </header>
+    
+    <div class="card">
+      <form id="formulario">
+        <div class="form-group">
+          <label for="moraActiva">Mora activa:</label>
+          <select id="moraActiva" required>
+            <option value="false">No</option>
+            <option value="true">Sí</option>
+          </select>
+        </div>
 
-  <form id="formulario">
-    <label>Mora activa:
-      <select id="moraActiva">
-        <option value="false">No</option>
-        <option value="true">Sí</option>
-      </select>
-    </label>
+        <div class="form-group">
+          <label for="ingresosVerificados">Ingresos verificados:</label>
+          <select id="ingresosVerificados" required>
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+          </select>
+        </div>
 
-    <label>Ingresos verificados:
-      <select id="ingresosVerificados">
-        <option value="true">Sí</option>
-        <option value="false">No</option>
-      </select>
-    </label>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="score">Score crediticio (300-900):</label>
+            <input type="number" id="score" min="300" max="900" required />
+          </div>
 
-    <label>Score crediticio:
-      <input type="number" id="score" min="300" max="900" required />
-    </label>
+          <div class="form-group">
+            <label for="antiguedadMeses">Antigüedad (meses):</label>
+            <input type="number" id="antiguedadMeses" min="0" required />
+          </div>
+        </div>
 
-    <label>Antigüedad (meses):
-      <input type="number" id="antiguedadMeses" min="0" required />
-    </label>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="perfil">Perfil:</label>
+            <select id="perfil" required>
+              <option value="estudiante">Estudiante</option>
+              <option value="empleado">Empleado</option>
+              <option value="independiente">Independiente</option>
+              <option value="retirado">Retirado</option>
+            </select>
+          </div>
 
-    <label>Perfil:
-      <select id="perfil">
-        <option value="estudiante">Estudiante</option>
-        <option value="empleado">Empleado</option>
-        <option value="independiente">Independiente</option>
-        <option value="retirado">Retirado</option>
-      </select>
-    </label>
+          <div class="form-group">
+            <label for="deudaIngreso">Deuda/Ingreso (DTI) (0-1):</label>
+            <input type="number" id="deudaIngreso" step="0.01" min="0" max="1" required />
+          </div>
+        </div>
 
-    <label>Deuda/Ingreso (DTI):
-      <input type="number" id="deudaIngreso" step="0.01" min="0" max="1" required />
-    </label>
-
-    <button type="submit">Evaluar Solicitud</button>
-    <div id="resultado"></div>
-  </form>
+        <button type="submit">Evaluar Solicitud</button>
+        <div id="resultado"></div>
+      </form>
+    </div>
+  </div>
 
   <script>
     function evaluarSolicitudAvanzada(s) {
-      if (s.moraActiva || s.score < 600) return 'No aprobado';
-      if (s.deudaIngreso >= 0.6) return 'No aprobado';
+      if (s.moraActiva || s.score < 600) return {aprobado: false, mensaje: 'No aprobado - Mora activa o score bajo'};
+      if (s.deudaIngreso >= 0.6) return {aprobado: false, mensaje: 'No aprobado - Ratio deuda/ingreso demasiado alto'};
+      
       const cumpleBase = s.ingresosVerificados && s.score >= 650 && s.antiguedadMeses >= 6;
-      if (!cumpleBase) return 'No aprobado';
+      if (!cumpleBase) return {aprobado: false, mensaje: 'No aprobado - No cumple requisitos básicos'};
 
+      let aprobado = false;
+      let mensaje = '';
+      
       switch (s.perfil) {
         case 'estudiante':
-          return s.antiguedadMeses >= 6 && s.score >= 650 ? 'Aprobado' : 'No aprobado';
+          aprobado = s.antiguedadMeses >= 6 && s.score >= 650;
+          mensaje = aprobado ? 'Aprobado' : 'No aprobado - Perfil estudiante no cumple requisitos';
+          break;
         case 'empleado':
         case 'independiente':
-          return s.antiguedadMeses >= 12 && s.score >= 670 ? 'Aprobado' : 'No aprobado';
+          aprobado = s.antiguedadMeses >= 12 && s.score >= 670;
+          mensaje = aprobado ? 'Aprobado' : 'No aprobado - Perfil laboral no cumple requisitos';
+          break;
         case 'retirado':
-          return s.score >= 700 ? 'Aprobado' : 'No aprobado';
+          aprobado = s.score >= 700;
+          mensaje = aprobado ? 'Aprobado' : 'No aprobado - Perfil retirado no cumple requisitos';
+          break;
         default:
-          return 'No aprobado';
+          aprobado = false;
+          mensaje = 'No aprobado - Perfil no reconocido';
       }
+      
+      return {aprobado, mensaje};
     }
 
     document.getElementById('formulario').addEventListener('submit', function(e) {
       e.preventDefault();
+      
       const solicitud = {
         moraActiva: document.getElementById('moraActiva').value === 'true',
         ingresosVerificados: document.getElementById('ingresosVerificados').value === 'true',
@@ -118,8 +255,13 @@
         perfil: document.getElementById('perfil').value,
         deudaIngreso: parseFloat(document.getElementById('deudaIngreso').value)
       };
+      
       const resultado = evaluarSolicitudAvanzada(solicitud);
-      document.getElementById('resultado').textContent = `Resultado: ${resultado}`;
+      const resultadoElemento = document.getElementById('resultado');
+      
+      resultadoElemento.textContent = `Resultado: ${resultado.mensaje}`;
+      resultadoElemento.className = resultado.aprobado ? 'aprobado' : 'no-aprobado';
+      resultadoElemento.style.display = 'block';
     });
   </script>
 </body>
