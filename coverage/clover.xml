@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1757733383298" clover="3.2.0">
+  <project timestamp="1757733383298" name="All files">
+    <metrics statements="21" coveredstatements="19" conditionals="49" coveredconditionals="43" methods="3" coveredmethods="3" elements="73" coveredelements="65" complexity="0" loc="21" ncloc="21" packages="1" files="3" classes="3"/>
+    <file name="evaluarSolicitud.ts" path="C:\Users\Admin\Desktop\pruebas12\src\evaluarSolicitud.ts">
+      <metrics statements="9" coveredstatements="8" conditionals="23" coveredconditionals="21" methods="1" coveredmethods="1"/>
+      <line num="13" count="1" type="stmt"/>
+      <line num="15" count="8" type="cond" truecount="2" falsecount="0"/>
+      <line num="19" count="7" type="cond" truecount="5" falsecount="0"/>
+      <line num="22" count="7" type="cond" truecount="2" falsecount="0"/>
+      <line num="25" count="5" type="cond" truecount="3" falsecount="1"/>
+      <line num="27" count="1" type="cond" truecount="1" falsecount="1"/>
+      <line num="29" count="2" type="cond" truecount="4" falsecount="0"/>
+      <line num="31" count="2" type="cond" truecount="4" falsecount="0"/>
+      <line num="33" count="0" type="stmt"/>
+    </file>
+    <file name="evaluarSolicitudAvanzada.ts" path="C:\Users\Admin\Desktop\pruebas12\src\evaluarSolicitudAvanzada.ts">
+      <metrics statements="10" coveredstatements="9" conditionals="26" coveredconditionals="22" methods="1" coveredmethods="1"/>
+      <line num="14" count="1" type="stmt"/>
+      <line num="16" count="7" type="cond" truecount="4" falsecount="0"/>
+      <line num="19" count="5" type="cond" truecount="2" falsecount="0"/>
+      <line num="22" count="4" type="cond" truecount="3" falsecount="0"/>
+      <line num="23" count="4" type="cond" truecount="2" falsecount="0"/>
+      <line num="26" count="3" type="cond" truecount="4" falsecount="1"/>
+      <line num="28" count="1" type="cond" truecount="3" falsecount="1"/>
+      <line num="31" count="1" type="cond" truecount="3" falsecount="1"/>
+      <line num="33" count="1" type="cond" truecount="1" falsecount="1"/>
+      <line num="35" count="0" type="stmt"/>
+    </file>
+    <file name="sumar.ts" path="C:\Users\Admin\Desktop\pruebas12\src\sumar.ts">
+      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <line num="1" count="1" type="stmt"/>
+      <line num="2" count="1" type="stmt"/>
+    </file>
+  </project>
+</coverage>

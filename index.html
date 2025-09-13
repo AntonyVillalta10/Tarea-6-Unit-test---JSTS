@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluación de Solicitud Financiera</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    form {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem;
+      background-color: #007acc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Evaluación de Solicitud Financiera</h1>
+  <p>Completa el formulario para saber si tu solicitud sería aprobada según las reglas de evaluación.</p>
+
+  <form id="formulario">
+    <label>Mora activa:
+      <select id="moraActiva">
+        <option value="false">No</option>
+        <option value="true">Sí</option>
+      </select>
+    </label>
+
+    <label>Ingresos verificados:
+      <select id="ingresosVerificados">
+        <option value="true">Sí</option>
+        <option value="false">No</option>
+      </select>
+    </label>
+
+    <label>Score crediticio:
+      <input type="number" id="score" min="300" max="900" required />
+    </label>
+
+    <label>Antigüedad (meses):
+      <input type="number" id="antiguedadMeses" min="0" required />
+    </label>
+
+    <label>Perfil:
+      <select id="perfil">
+        <option value="estudiante">Estudiante</option>
+        <option value="empleado">Empleado</option>
+        <option value="independiente">Independiente</option>
+        <option value="retirado">Retirado</option>
+      </select>
+    </label>
+
+    <label>Deuda/Ingreso (DTI):
+      <input type="number" id="deudaIngreso" step="0.01" min="0" max="1" required />
+    </label>
+
+    <button type="submit">Evaluar Solicitud</button>
+    <div id="resultado"></div>
+  </form>
+
+  <script>
+    function evaluarSolicitudAvanzada(s) {
+      if (s.moraActiva || s.score < 600) return 'No aprobado';
+      if (s.deudaIngreso >= 0.6) return 'No aprobado';
+      const cumpleBase = s.ingresosVerificados && s.score >= 650 && s.antiguedadMeses >= 6;
+      if (!cumpleBase) return 'No aprobado';
+
+      switch (s.perfil) {
+        case 'estudiante':
+          return s.antiguedadMeses >= 6 && s.score >= 650 ? 'Aprobado' : 'No aprobado';
+        case 'empleado':
+        case 'independiente':
+          return s.antiguedadMeses >= 12 && s.score >= 670 ? 'Aprobado' : 'No aprobado';
+        case 'retirado':
+          return s.score >= 700 ? 'Aprobado' : 'No aprobado';
+        default:
+          return 'No aprobado';
+      }
+    }
+
+    document.getElementById('formulario').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const solicitud = {
+        moraActiva: document.getElementById('moraActiva').value === 'true',
+        ingresosVerificados: document.getElementById('ingresosVerificados').value === 'true',
+        score: parseInt(document.getElementById('score').value),
+        antiguedadMeses: parseInt(document.getElementById('antiguedadMeses').value),
+        perfil: document.getElementById('perfil').value,
+        deudaIngreso: parseFloat(document.getElementById('deudaIngreso').value)
+      };
+      const resultado = evaluarSolicitudAvanzada(solicitud);
+      document.getElementById('resultado').textContent = `Resultado: ${resultado}`;
+    });
+  </script>
+</body>
+</html>
